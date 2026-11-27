@@ -1,0 +1,11 @@
+# Temporary autosave Emacs files (example, #file.txt#)
+#*#
+
+# Backup Emacs copies (example, file.txt~)
+*~
+
+# Blocking Emacs files (example, .#file.txt)
+.#*
+
+# python cache dir
+**/__pycache__/

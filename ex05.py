@@ -44,10 +44,39 @@ def magic_split(s):
         index += 1
 
     return (s[:index], s[index:])
+
+
+def magic_pig_latin(word):
+
+    """Consider an alternative version of Pig Latin — We don’t check to see if
+    the first letter is a vowel, but, rather, we check to see if the word
+    contains two different vowels. If it does, we don’t move the first letter to
+    the end. Because the word “wine” contains two different vowels (“i” and
+    “e”), we’ll add “way” to the end of it, giving us “wineway.” By contrast,
+    the word “wind” contains only one vowel, so we would move the first
+    letter to the end and add “ay,” rendering it “indway.” How would you
+    check for two different vowels in the word? (Hint: sets can come in
+    handy here.)"""
     
+    vowels = get_vowels(word)
+    new_word = ''
+
+    if len(vowels) == 2:
+        new_word = f'{word}way'
+    else:
+        new_word = f'{word[1:]}{word[0]}ay'
+        
+    return new_word
 
 
 def alternate_pig_latin(word):
+
+    """Handle capitalized words — If a word is capitalized (i.e., the first
+    letter is capitalized, but the rest of the word isn’t), then the Pig Latin
+    translation should be similarly capitalized. Handle punctuation — If a word
+    ends with punctuation, then that punctuation should be shifted to the end
+    of the translated word."""
+    
     capitalized = word[0].isupper()
     has_punct = ispunct(word[-1])
 
@@ -64,15 +93,33 @@ def alternate_pig_latin(word):
     return new_word + puncts
 
 
-words = [
-    'apple',
-    'Apple',
-    'apple,',
-    'Apple:',
-    'bool',
-    'Bool',
-    'bool:',
-    'Bool:',    
-]
+## simple tests
+# inwords = [
+#     'apple',
+#     'Apple',
+#     'apple,',
+#     'Apple:',
+#     'bool',
+#     'Bool',
+#     'bool:',
+#     'Bool:',    
+# ]
 
-list(map(alternate_pig_latin, words))
+
+# outwords = [
+#     'appleway',
+#     'Appleway',
+#     'appleway,',
+#     'Appleway:',
+#     'oolbay',
+#     'Oolbay',
+#     'oolbay:',
+#     'Oolbay:'
+# ]
+
+
+# if __name__ == "__main__":
+#     if list(map(alternate_pig_latin, inwords)) == outwords:
+#         print('Tests done')
+#     else:
+#         print('Test failed')

@@ -27,7 +27,7 @@ def make_nonsence():
 
     """Take a text file, creating (and printing) a nonsensical sentence from the
     nth word on each of the first 10 lines, where n is the line number."""
-    
+    filename = "./workdata/ex06.txt"
     file = open(filename, "r")
     lines_list = file.readlines()
 

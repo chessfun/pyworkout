@@ -38,14 +38,14 @@ COUNTRIES = [
 from collections import namedtuple
 from operator import attrgetter, itemgetter
 from collections.abc import Callable
-from typing import Literal
+from typing import Literal, cast, Sequence
 
 
 def format_sort_records(list_of_tuples: list[tuple]) -> str:
     output = []
     template = '{0:15} {1:10,} {2:15,}'
     
-    for country in sorted(list_of_tuples, key=operator.itemgetter(0)):
+    for country in sorted(list_of_tuples, key=itemgetter(0)):
         output.append(template.format(*country))
     return '\n'.join(output)
 
@@ -66,7 +66,7 @@ NAMED_COUNTRIES = [
 ]
 
 
-MOVIES: list[Movie] = [
+MOVIES = [
     Movie('Anora', 139, 'Sean Baker'),
     Movie('The Brutalist', 215, 'Brady Corbet'),
     Movie('A Complete Unknown', 141, 'James Mangold'),
@@ -211,9 +211,131 @@ def sort_movies_test() -> None:
     print('All tests [sort_movies_test] passed.')
 
 
+def ya_sort_movies(movies: Sequence[Movie], fields: str) -> list[Movie]:
+
+    """Extend this exercise by allowing the user to sort by two or three of these
+    fields, not just one of them. The user can specify the fields by entering
+    them separated by commas; you can use str.split to turn them into a list."""
+    
+    keys = tuple(field.strip().lower() for field in fields.split(','))
+
+    if not 1 <= len(keys) <= 3:
+        raise ValueError('Specify between one and three sort fields')
+
+    if len(set(keys)) != len(keys):
+        raise ValueError('Duplicate sort fields are not allowed')
+
+    allowed = set(Movie._fields)
+
+    if not all(key in allowed for key in keys):
+        raise ValueError(f'Invalid sort field. Allowed fields: {Movie._fields}')
+
+    sort_keys = cast(tuple[SortKey, ...], keys)
+
+    return sorted(movies, key=attrgetter(*sort_keys))
+
+
+def ya_sort_movies_test() -> None:
+    movies = [
+        Movie('Arrival', 116, 'Denis Villeneuve'),
+        Movie('Moonlight', 111, 'Barry Jenkins'),
+        Movie('La La Land', 128, 'Damien Chazelle'),
+        Movie('Manchester by the Sea', 137, 'Kenneth Lonergan'),
+        Movie('Hacksaw Ridge', 139, 'Mel Gibson'),
+        Movie('Fences', 139, 'Denzel Washington'),
+        Movie('Hidden Figures', 127, 'Theodore Melfi'),
+        Movie('Lion', 118, 'Garth Davis'),
+        Movie('Blade Runner 2049', 164, 'Denis Villeneuve'),
+    ]
+
+    cases = [
+        (
+            'title',
+            [
+                'Arrival',
+                'Blade Runner 2049',
+                'Fences',
+                'Hacksaw Ridge',
+                'Hidden Figures',
+                'La La Land',
+                'Lion',
+                'Manchester by the Sea',
+                'Moonlight',
+            ]
+        ),
+        (
+            'length',
+            [
+                'Moonlight',
+                'Arrival',
+                'Lion',
+                'Hidden Figures',
+                'La La Land',
+                'Manchester by the Sea',
+                'Hacksaw Ridge',
+                'Fences',
+                'Blade Runner 2049',
+            ]
+        ),
+        (
+            'length, director',
+            [
+                'Moonlight',
+                'Arrival',
+                'Lion',
+                'Hidden Figures',
+                'La La Land',
+                'Manchester by the Sea',
+                'Fences',
+                'Hacksaw Ridge',
+                'Blade Runner 2049',
+            ]
+        ),
+        (
+            'director, title',
+            [
+                'Moonlight',
+                'La La Land',
+                'Arrival',
+                'Blade Runner 2049',
+                'Fences',
+                'Lion',
+                'Manchester by the Sea',
+                'Hacksaw Ridge',
+                'Hidden Figures',
+            ]
+        ),
+        (
+            'length, director, title',
+            [
+                'Moonlight',
+                'Arrival',
+                'Lion',
+                'Hidden Figures',
+                'La La Land',
+                'Manchester by the Sea',
+                'Fences',
+                'Hacksaw Ridge',
+                'Blade Runner 2049',
+            ]
+        ),
+    ]
+
+    for fields, expected in cases:
+        result = ya_sort_movies(movies, fields)
+        actual = [movie.title for movie in result]
+
+        assert actual == expected, (
+            f'Failed for {fields!r}: {actual}'
+        )
+
+    print('All tests [ya_sort_movies_test] passed.')
+
+
 def run_tests():
     magic_format_sort_records_test()
     sort_movies_test()
+    ya_sort_movies_test()
 
 
 if __name__ == '__main__':

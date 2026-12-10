@@ -122,6 +122,11 @@ FAMILY_BIRTH_DATES = {
 
 def another_promt() -> None:
 
+    """Define a dict whose keys are names of people in your family, and whose
+    values are their birth dates, as represented by Python date objects. Ask the
+    user to enter the name of someone in your family, and have the program
+    calculate how many days old that person is."""
+    
     def days_alive(birth_date: date, today: date) -> int:
         return (today - birth_date).days
     
